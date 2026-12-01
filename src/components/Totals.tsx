@@ -11,7 +11,7 @@ export function Totals({ totals, service, baseline, regionAndCost }: {
   baseline: string;
   regionAndCost: ReturnType<typeof summarizeRegionAndCost>;
 }) {
-  const { topRegion, regionCount, cost, missingCosts } = regionAndCost;
+  const { topRegion, onlyRegion, regionCount, cost, missingCosts } = regionAndCost;
 
   return (
     <section aria-label={service ? `${service} metrics` : 'All services metrics'} className="metrics" aria-live="polite">
@@ -26,10 +26,12 @@ export function Totals({ totals, service, baseline, regionAndCost }: {
         </div>
       </div>
       <div className="panel metric">
-        <h2>Region with most failures</h2>
-        <strong className="metric-region">{topRegion?.name ?? '—'}</strong>
+        <h2>{onlyRegion ? 'Service region' : 'Region with most failures'}</h2>
+        <strong className="metric-region">{onlyRegion ?? topRegion?.name ?? '—'}</strong>
         <div className="comparison">
-          {topRegion
+          {onlyRegion
+            ? `${number.format(totals.errors)} failed requests`
+            : topRegion
             ? `${number.format(topRegion.errors)} failures · ${share.format(topRegion.share / 100)} of failures`
             : regionCount > 0 ? 'No failed requests' : 'No regional data'}
         </div>

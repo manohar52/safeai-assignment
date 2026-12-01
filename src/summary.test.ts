@@ -59,12 +59,14 @@ test('summarizes regional failures and excludes missing costs in the selected sc
 
   expect(summarizeRegionAndCost(records, current, '')).toEqual({
     topRegion: { name: 'east', errors: 30, share: 75 },
+    onlyRegion: undefined,
     regionCount: 2,
     cost: 20.43,
     missingCosts: 1,
   });
   expect(summarizeRegionAndCost(records, current, 'search')).toMatchObject({
     topRegion: { name: 'east', errors: 30, share: 100 },
+    onlyRegion: 'east',
     cost: null,
     missingCosts: 1,
   });

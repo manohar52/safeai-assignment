@@ -109,6 +109,7 @@ export function summarizeRegionAndCost(records: UsageRecord[], window: DateWindo
 
   return {
     topRegion,
+    onlyRegion: errorsByRegion.size === 1 ? errorsByRegion.keys().next().value : undefined,
     regionCount: errorsByRegion.size,
     cost: knownCosts > 0 ? costCents / 100 : null,
     missingCosts,
