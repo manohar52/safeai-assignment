@@ -1,4 +1,5 @@
 # Service usage dashboard
+<img width="1512" height="767" alt="image" src="https://github.com/user-attachments/assets/bdf96d26-6dd8-45d4-92d5-99f88abbf4c6" />
 
 A morning overview for an operations lead reviewing 30 days of usage across eight services.
 
